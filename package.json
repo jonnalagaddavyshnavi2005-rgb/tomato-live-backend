@@ -1,0 +1,31 @@
+{
+  "name": "tomato-live-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Async food order dispatch and live rider tracking backend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "api": "node src/server.js",
+    "worker": "node src/worker.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --runInBand",
+    "db:migrate": "node src/db/migrate.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "bullmq": "^5.34.10",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.4.2",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.7",
+    "supertest": "^7.0.0"
+  }
+}
