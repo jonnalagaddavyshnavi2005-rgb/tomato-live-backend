@@ -20,7 +20,8 @@ const worker = new Worker("order-dispatch", async (job) => {
 
 worker.on("completed", (job) => console.log(`Job ${job.id} completed`));
 worker.on("failed", (job, err) => console.error(`Job ${job?.id} failed:`, err.message));
-
+worker.on("ready", () => console.log("Worker connected and ready"));
+worker.on("error", (err) => console.error("Worker connection error:", err));
 async function shutdown() {
   await worker.close();
   await pool.end();
