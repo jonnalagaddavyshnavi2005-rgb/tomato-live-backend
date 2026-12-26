@@ -6,4 +6,4 @@ COPY src ./src
 COPY migrations ./migrations
 ENV NODE_ENV=production
 EXPOSE 3000
-CMD ["node", "src/server.js"]
+CMD ["sh", "-c", "npm run db:migrate && npm start"]
