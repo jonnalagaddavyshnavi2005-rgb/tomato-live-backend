@@ -1,6 +1,7 @@
 
 const pool = require("../db/pool");
 const { dispatchQueue } = require("../queue");
+const { connection } = require("../queue");
 const { publishOrderEvent } = require("./events");
 
 async function createOrder(input) {
@@ -79,6 +80,11 @@ async function markOrderReady(orderId) {
     jobId: job.id,
     orderId: job.data.orderId
   });
+  const redisInfo = await connection.info("server");
+console.log(
+  "API REDIS SERVER:",
+  redisInfo.match(/run_id:.+/)?.[0]
+);
 
   await publishOrderEvent(orderId, {
     type: "ORDER_READY",
